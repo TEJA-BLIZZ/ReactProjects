@@ -1,0 +1,138 @@
+:root {
+    --border-radius-small: 6px;
+    --border-radius-medium: 10px;
+    --border-radius-large: 16px;
+    
+    --shadow-light: 0 1px 3px rgba(0, 0, 0, 0.05);
+    --shadow-medium: 0 2px 12px rgba(0, 0, 0, 0.07);
+    --shadow-elevated: 0 4px 20px rgba(0, 0, 0, 0.1);
+    
+    --color-text-primary: #222;
+    --color-text-secondary: #333;
+    --color-background: #fff;
+    --color-bisque: #ffe4c4;
+    
+    --font-family-primary: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --transition-smooth: 0.3s ease;
+}
+
+.page6-header {
+    background: linear-gradient(to right, bisque, var(--color-bisque));
+    color: var(--color-text-secondary);
+    font-family: var(--font-family-primary);
+    font-size: 2rem;
+    font-weight: bold;
+    padding: 24px 0;
+    text-align: center;
+    box-shadow: var(--shadow-medium);
+    transition: all var(--transition-smooth);
+}
+
+.page6-header:hover {
+    background: linear-gradient(to right, var(--color-bisque), bisque);
+    transform: scale(1.02);
+    box-shadow: var(--shadow-elevated);
+}
+
+.page6-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 32px;
+    justify-items: center;
+    align-items: center;
+    padding: 48px 24px;
+    background-color: var(--color-background);
+}
+
+.page6-footer {
+    background: linear-gradient(to right, var(--color-bisque), bisque);
+    color: var(--color-text-secondary);
+    text-align: center;
+    padding: 20px 10px;
+    font-size: 1rem;
+    font-family: var(--font-family-primary);
+    border-top: 2px solid #e0c9a6;
+    letter-spacing: 1px;
+    margin-top: 60px;
+    box-shadow: 0 -2px 8px var(--shadow-medium);
+    transition: all var(--transition-smooth);
+}
+
+.page6-footer:hover {
+    background: linear-gradient(to right, bisque, var(--color-bisque));
+    transform: scale(1.01);
+    box-shadow: 0 -4px 12px var(--shadow-elevated);
+}
+
+
+.card {
+    width: 100%;
+    max-width: 300px;
+    height: 280px;
+    background: white;
+    border-radius: var(--border-radius-medium);
+    overflow: hidden;
+    box-shadow: var(--shadow-elevated);
+    cursor: pointer;
+    text-align: center;
+    transition: transform var(--transition-smooth), box-shadow var(--transition-smooth);
+    display: flex;
+    flex-direction: column;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    transition: transform var(--transition-smooth), box-shadow var(--transition-smooth);
+}
+
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: contain;
+    object-position: center;
+    padding: 20px;
+    background: #f8f9fa;
+}
+
+.card h2 {
+    font-size: 1.5rem;
+    margin: 16px 0;
+    color: var(--color-text-primary);
+    font-family: var(--font-family-primary);
+    font-weight: 600;
+    line-height: 1.4;
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Responsive adjustments */
+@media (max-width: 700px) {
+    .page6-header {
+        font-size: 1.3rem;
+        padding: 16px 0;
+    }
+    .page6-section {
+        padding: 24px 8px;
+        gap: 20px;
+        grid-template-columns: 1fr;
+    }
+    .page6-footer {
+        padding: 12px 5px;
+        font-size: 0.9rem;
+    }
+    .card {
+        max-width: 280px;
+        height: 250px;
+    }
+    .card img {
+        height: 160px;
+        padding: 15px;
+    }
+    .card h2 {
+        font-size: 1.3rem;
+        margin: 12px 0;
+    }
+}
